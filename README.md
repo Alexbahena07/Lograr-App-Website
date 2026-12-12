@@ -1,6 +1,6 @@
 # Lograr website
 
-The website for Lograr, the crew app for lifters, served at https://lograr.live by GitHub Pages (the `CNAME` file). Lograr is app only: its API is https://api.lograr.live on Vercel, from the app repo.
+The website for Lograr, the crew app for lifters, served by GitHub Pages; lograr.live points here once its custom domain is set in Settings → Pages (that adds a `CNAME` file). Lograr is app only: its API is https://api.lograr.live on Vercel, from the app repo.
 
 It is static with no build step: `index.html` (the landing page), `privacy.html`, `terms.html` and `delete-account.html` (linked from the App Store and Google Play, styled by `css/legal.css`), plus the icons in `icons/`. Fonts load from Google Fonts. The Kilo drawings are SVG files in `icons/kilo/`, copied from the app repo.
 
