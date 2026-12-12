@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap">
 <script>
-/* Store links. Paste the TestFlight public link and the Play testing opt-in link here and the page switches its main
-   button to the right one for each phone. Empty keeps the web app (lograr.live) as the main button. */
-window.LOGRAR_LINKS={testflight:"", play:""};
+/* Store links. Paste the TestFlight public link and the Play testing opt-in link here; the main button becomes the
+   right one for each phone, and computers get both. Lograr is app only, so with both empty the button says it's coming soon. */
+window.LOGRAR_LINKS={testflight:"https://testflight.apple.com/join/bfSjmF9A", play:""};
 </script>
 <style>
 /* Sticker style: thick ink outlines and hard drop shadows on the app's dark tile. Flat colors only. */
@@ -83,6 +83,7 @@ p{margin:0}
 @media (hover:hover){.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--ink)}}
 .btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink);transition-duration:.05s}
 .btn.ghost{background:var(--paper);color:var(--paper-fg)}
+.btn.soon{background:var(--surface2);color:var(--fg);border-color:var(--line);box-shadow:none;cursor:default;transform:none}
 .btn.sm{white-space:nowrap;min-height:44px;padding:9px 18px;font-size:15px;box-shadow:0 4px 0 var(--ink)}
 .btn.sm:active{transform:translateY(4px)}
 
@@ -261,17 +262,6 @@ section{padding-block:84px}
 .week div.on{background:var(--red);color:var(--ink)}
 .week div.today{outline:3px dashed var(--red);outline-offset:2px}
 
-/* Import */
-.import{padding:28px;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center}
-.import .from{display:flex;flex-direction:column;gap:10px}
-.import .src{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:3px solid var(--ink);background:var(--surface2);color:var(--fg);font:800 18px/1 var(--f-display)}
-.import .src small{margin-left:auto;font:800 15px/1 var(--f-label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.import .arrow{font:800 36px/1 var(--f-display);color:var(--red)}
-.import .to{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.import .to img{width:110px;filter:drop-shadow(0 5px 0 var(--ink))}
-.import .to b{font:800 20px/1.2 var(--f-display)}
-.import .to span{color:var(--muted);font-size:17px}
-@media (max-width:700px){.import{grid-template-columns:1fr;padding:20px}.import .arrow{transform:rotate(90deg);justify-self:center}}
 
 
 /* Free vs Pro */
@@ -323,7 +313,7 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
       <a href="#log">Lifting log</a>
       <a href="#pro">Free vs Pro</a>
       <a href="#faq">FAQ</a>
-      <a class="btn ghost sm" href="https://lograr.live/">Open the app</a>
+      <a class="btn ghost sm" href="#get">Get the app</a>
     </nav>
   </div>
 </header>
@@ -336,7 +326,7 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
       <h1>Your group chat forgets who <em>skipped</em> the gym.</h1>
       <p class="lede">Lograr doesn't. Lift with your crew, log in one tap, see who skipped.</p>
       <div class="cta" data-cta>
-        <a class="btn" data-primary href="https://lograr.live/">Start a crew. It's free.</a>
+        <a class="btn" data-primary href="#get">Start a crew. It's free.</a>
         <div class="alt" data-alt hidden></div>
       </div>
     </div>
@@ -363,7 +353,7 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
         <h2>Three taps. <em>Zero excuses.</em></h2>
       </div>
       <ol class="steps">
-        <li class="sticker step"><span class="n">1</span><div class="mock" aria-hidden="true"><div class="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>lograr.live/?crew=6AMCRW</span></div><div class="stack"><span class="av c-amber">R</span><span class="av c-good">J</span><span class="av c-blue">S</span><span class="av c-paper">L</span><span class="more">+1 joined</span></div></div><h3>Start a crew</h3><p>Send the link to your group chat.</p></li>
+        <li class="sticker step"><span class="n">1</span><div class="mock" aria-hidden="true"><div class="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Crew code 6AMCRW</span></div><div class="stack"><span class="av c-amber">R</span><span class="av c-good">J</span><span class="av c-blue">S</span><span class="av c-paper">L</span><span class="more">+1 joined</span></div></div><h3>Start a crew</h3><p>Send the link to your group chat.</p></li>
         <li class="sticker step"><span class="n">2</span><div class="mock" aria-hidden="true"><div class="segs"><span class="on">Upper</span><span>Lower</span><span>Other</span></div></div><h3>Log in one tap</h3><p>Or let it log itself.</p></li>
         <li class="sticker step"><span class="n">3</span><div class="mock" aria-hidden="true"><div class="mrow"><span class="av c-amber">R</span><b>Riley</b><span class="tag went">Went</span></div><div class="mrow"><span class="av c-blue">S</span><b>Sam</b><span class="tag rest">Resting</span></div><div class="mrow"><span class="av c-paper">L</span><b>Luis</b><span class="poke">👉 Poke</span></div></div><h3>See who went</h3><p>Poke whoever didn't.</p></li>
       </ol>
@@ -380,8 +370,8 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
       <div class="beat">
         <div class="beat-copy">
           <p class="eyebrow">Weekly challenge</p>
-          <h3>Last place wears the <em>chicken.</em></h3>
-          <p>A new crew challenge every Monday. Last place gets the 🐔 all week.</p>
+          <h3>Score zero, wear the <em>chicken.</em></h3>
+          <p>Every Monday your crew votes on the week's challenge. Score nothing and you wear the 🐔 all week.</p>
         </div>
         <div class="beat-art">
           <div class="panel board grow">
@@ -390,7 +380,7 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
             <div class="br"><span class="name">You</span><div class="track"><div class="fill c-red" style="width:80%"></div></div><span class="v">4</span></div>
             <div class="br"><span class="name">Jess</span><div class="track"><div class="fill c-good" style="width:80%"></div></div><span class="v">4</span></div>
             <div class="br"><span class="name">Sam</span><div class="track"><div class="fill c-blue" style="width:60%"></div></div><span class="v">3</span></div>
-            <div class="br last"><span class="name">Luis</span><div class="track"><div class="fill c-paper" style="width:40%"></div></div><span class="v">2</span></div>
+            <div class="br last"><span class="name">Luis</span><div class="track"><div class="fill c-paper" style="width:4%"></div></div><span class="v">0</span></div>
           </div>
           <img class="board-kilo" src="icons/kilo/flex.svg" alt="" width="110" height="110">
         </div>
@@ -438,7 +428,7 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
 
       <h3 class="sub-head">More ways to keep each other honest</h3>
       <div class="tiles four">
-        <div class="panel tile"><span class="ico" aria-hidden="true">👉</span><h3>Pokes</h3><p>Poke, chicken, couch or streak.</p></div>
+        <div class="panel tile"><span class="ico" aria-hidden="true">👉</span><h3>Pokes</h3><p>Poke, cheer, chicken, couch or streak.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">👀</span><h3>Witnessed PRs</h3><p>Your crew vouches it happened.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">🍕</span><h3>Stakes</h3><p>Set what the loser owes this week.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">🔥</span><h3>Crew streaks</h3><p>Hit your week together or lose it together.</p></div>
@@ -451,8 +441,8 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
       <div class="beat">
         <div class="beat-copy">
           <p class="eyebrow">It logs itself</p>
-          <h3>Walk in. <em>It's logged.</em></h3>
-          <p>Save your gym and Lograr logs the day when you show up. Workouts from your watch come in on their own.</p>
+          <h3>Show up. <em>It's logged.</em></h3>
+          <p>Save your gym and Lograr logs the day when you open it there. Workouts from your watch come in on their own.</p>
         </div>
         <div class="beat-art">
           <div class="sticker checkin">
@@ -465,27 +455,9 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
       </div>
       <div class="tiles four after">
         <div class="panel tile"><span class="ico" aria-hidden="true">❤️</span><h3>Apple Health and Health Connect</h3><p>Imports workouts and weigh-ins, and keeps syncing in the background.</p></div>
-        <div class="panel tile"><span class="ico" aria-hidden="true">📱</span><h3>Home screen widgets</h3><p>Crew streak, who went today and your week.</p></div>
+        <div class="panel tile"><span class="ico" aria-hidden="true">📱</span><h3>Widgets and Apple Watch</h3><p>Crew streak, who went today and your week.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">⏱️</span><h3>Live Activities</h3><p>Your workout and rest timer on the lock screen.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">⚡</span><h3>Shortcuts check-in</h3><p>Log the day from Siri or an automation.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="switch">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Switching?</p>
-        <h2>Bring your history. <em>All of it.</em></h2>
-      </div>
-      <div class="panel import">
-        <div class="from">
-          <div class="src">Strong<small>CSV</small></div>
-          <div class="src">Hevy<small>CSV</small></div>
-          <div class="src">Your spreadsheet<small>CSV</small></div>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-        <div class="to"><img src="icons/kilo/roll.svg" alt="" width="110" height="110" loading="lazy"><b>Every set, PR and gym day</b><span>Imported in about a minute.</span></div>
       </div>
     </div>
   </section>
@@ -515,9 +487,9 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
         <div class="panel tile"><span class="ico" aria-hidden="true">📈</span><h3>History per exercise</h3><p>Every set, best and trend for each lift.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">🎲</span><h3>Freestyle workouts</h3><p>No plan today? Build it as you go.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">🏆</span><h3>PR cards and video</h3><p>Post the lift, share the card.</p></div>
-        <div class="panel tile"><span class="ico" aria-hidden="true">🗓️</span><h3>Recaps</h3><p>Your week, your crew's week, your year.</p></div>
+        <div class="panel tile"><span class="ico" aria-hidden="true">🗓️</span><h3>Recaps</h3><p>Your week and your crew's week.</p></div>
         <div class="panel tile"><span class="ico" aria-hidden="true">🏃</span><h3>Running and cardio</h3><p>Run plans, and cardio counts toward your week.</p></div>
-        <div class="panel tile"><span class="ico" aria-hidden="true">💪</span><h3>Comebacks</h3><p>Fell off? A 7-day plan gets you back.</p></div>
+        <div class="panel tile"><span class="ico" aria-hidden="true">💪</span><h3>Comebacks</h3><p>Fell off? Three workouts in 7 days earns your comeback badge.</p></div>
       </div>
     </div>
   </section>
@@ -534,7 +506,7 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
           <ul>
             <li><span><b>Crews, streaks, challenges, pokes</b><span>Up to 3 crews of 30.</span></span></li>
             <li><span><b>Logging, programs, rest timer</b><span>No account needed to log.</span></span></li>
-            <li><span><b>Imports, backup and export</b><span>Your data, any time.</span></span></li>
+            <li><span><b>Health import, backup and export</b><span>Your data, any time.</span></span></li>
             <li><span><b>Charts up to 90 days</b><span>And every set you've ever logged.</span></span></li>
           </ul>
           <p class="promise">The crew loop never goes behind a paywall.</p>
@@ -543,7 +515,8 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
           <h3>Pro <span class="pill c-gold">Optional</span></h3>
           <ul>
             <li><span><b>Longer charts</b><span>1 year and all time on every chart.</span></span></li>
-            <li><span><b>Muscle volume</b><span>Every muscle against your 4-week average.</span></span></li>
+            <li><span><b>Muscle volume</b><span>Every muscle, 4-week averages and weekly targets.</span></span></li>
+            <li><span><b>Training brief</b><span>Weekly and monthly comparisons and lift trends.</span></span></li>
             <li><span><b>Year in lifting</b><span>Your year as a card to share.</span></span></li>
             <li><span><b>Crew Boost</b><span>Your color on your whole crew.</span></span></li>
             <li><span><b>Looks</b><span>4 themes, 4 fonts, every icon color.</span></span></li>
@@ -560,9 +533,9 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
         <h2>Before you <em>start a crew.</em></h2>
       </div>
       <div class="faq">
-        <details><summary>Is Lograr on the App Store or Google Play?</summary><p>The iPhone and Android apps are in beta. Until they're out, Lograr runs in your browser at lograr.live and installs to your home screen like an app.</p></details>
-        <details><summary>Does it cost anything?</summary><p>No. Crews, logging, imports and backup are free, with no ads. Pro is an optional upgrade for longer charts, muscle volume and looks.</p></details>
-        <details><summary>Can I bring my history from another app?</summary><p>Yes. Import a CSV from Strong, Hevy or your own spreadsheet, and your sets, PRs and gym days come with you.</p></details>
+        <details><summary>Is Lograr on the App Store or Google Play?</summary><p>The iPhone app is in beta on TestFlight, and Android is on the way. The buttons on this page take you to the one for your phone.</p></details>
+        <details><summary>Does it cost anything?</summary><p>No. Crews, logging, Health import and backup are free, with no ads. Pro is an optional upgrade for longer charts, muscle volume, the training brief and looks.</p></details>
+        <details><summary>Does it work with my watch?</summary><p>Yes. Workouts from your watch come in through Apple Health or Health Connect, and the Apple Watch app shows your crew streak and who went today.</p></details>
         <details><summary>Do I need an account?</summary><p>Not to log your own workouts. You need an email sign-in to start or join a crew, so your crew can see when you went.</p></details>
         <details><summary>How big can a crew be?</summary><p>Up to 30 people, and you can be in up to 3 crews. A crew of 4 or fewer keeps its streak when everyone hits their week. In a bigger crew, three quarters of the members need to.</p></details>
         <details><summary>Does cardio count?</summary><p>Yes, cardio counts toward your weekly goal, and there are run plans. But lifting is the point, so the leaderboard and most challenges are about the barbell.</p></details>
@@ -571,12 +544,12 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
     </div>
   </section>
 
-  <div class="wrap closing">
+  <div class="wrap closing" id="get">
     <img src="icons/kilo/flex.svg" alt="Kilo, flexing" width="190" height="190" loading="lazy">
     <h2>Bring your <em>crew.</em></h2>
     <p>Takes about a minute.</p>
     <div class="cta" data-cta>
-      <a class="btn" data-primary href="https://lograr.live/">Start a crew. It's free.</a>
+      <a class="btn" data-primary href="#get">Start a crew. It's free.</a>
       <div class="alt" data-alt hidden></div>
     </div>
   </div>
@@ -586,15 +559,15 @@ footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--mute
   <div class="wrap foot">
     <span>© 2026 Lograr</span>
     <nav aria-label="Legal and support">
-      <a href="https://lograr.live/privacy.html">Privacy</a>
-      <a href="https://lograr.live/terms.html">Terms</a>
-      <a href="https://lograr.live/terms.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:alexbahena07@gmail.com">Support</a>
     </nav>
   </div>
 </footer>
 <script>
 (()=>{
-/* Main button: the store beta for this phone when its link is set, else the web app. */
+/* Main button: the store beta for this phone; computers, or a phone whose link isn't set yet, get every link there is. */
 const L=window.LOGRAR_LINKS||{},ua=navigator.userAgent;
 const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
 const apple='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg>';
@@ -603,14 +576,12 @@ const iosBtn=c=>`<a class="btn ${c}" href="${L.testflight}">${apple}Get the iPho
 const playBtn=c=>`<a class="btn ${c}" href="${L.play}">${droid}Join the Android beta</a>`;
 document.querySelectorAll("[data-cta]").forEach(cta=>{
   const p=cta.querySelector("[data-primary]"),alt=cta.querySelector("[data-alt]");
-  let mine="";
-  if(ios&&L.testflight)mine=iosBtn("");else if(android&&L.play)mine=playBtn("");
-  if(mine){
-    p.outerHTML=mine;
-    alt.innerHTML='<a class="btn ghost sm" href="https://lograr.live/">Or use it in your browser</a>';alt.hidden=false;
-  }else if(!ios&&!android&&(L.testflight||L.play)){
-    alt.innerHTML=(L.testflight?iosBtn("ghost sm"):"")+(L.play?playBtn("ghost sm"):"");alt.hidden=false;
-  }
+  if(ios&&L.testflight)p.outerHTML=iosBtn("");
+  else if(android&&L.play)p.outerHTML=playBtn("");
+  else if(android)p.outerHTML='<span class="btn soon" aria-disabled="true">Coming soon to Android</span>';
+  else if(L.testflight||L.play)p.outerHTML=(L.testflight?iosBtn(""):"")+(L.play?playBtn(L.testflight?"ghost":""):"");
+  else p.outerHTML='<span class="btn soon" aria-disabled="true">Coming soon to iPhone and Android</span>';
+  alt.hidden=true;
 });
 
 /* Trailer: plays muted while on screen; the button pauses it. Reduced motion waits for a tap. */
