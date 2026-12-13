@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e1e2e">
+<!-- The link's one-time code is in the address: no page or font host is told more than lograr.live's origin. -->
+<meta name="referrer" content="origin">
+<meta name="robots" content="noindex">
+<title>Your account · Lograr</title>
+<link rel="icon" href="../icons/kilo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+<style>
+/* Same palette as index.html and css/legal.css: dark by default, light when the phone is light. */
+:root{--bg:#1e1e2e;--surface:#28283b;--surface2:#33334a;--fg:#fffdf9;--muted:#b4b3c6;--red:#e5484d;--ink:#111118;--paper:#fffdf9;--paper-fg:#111118;
+  --good:#81c995;--bad:#ef8a80;--line:color-mix(in srgb,var(--fg) 14%,transparent);--shadow:rgba(6,8,28,.45);
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;--f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#eeece6;--surface:#fffdf9;--surface2:#e6e3dd;--fg:#1f2028;--muted:#5b5a6e;--good:#1a7f37;--bad:#d1242f;--shadow:rgba(24,26,48,.12);color-scheme:light}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--f-body);-webkit-text-size-adjust:100%;
+  display:flex;flex-direction:column;align-items:center;min-height:100dvh;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:center;min-height:56px}
+.brand{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border-radius:12px}
+.brand img{width:180px;height:34px;object-fit:cover;object-position:center}
+main{flex:1;width:100%;max-width:440px;display:flex;flex-direction:column;justify-content:center;padding:56px 0 12vh}
+.card{background:var(--surface);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink),0 18px 40px var(--shadow);
+  padding:28px 22px 24px;text-align:center}
+.kilo{display:block;width:96px;height:96px;margin:-76px auto 10px;filter:drop-shadow(0 6px 0 var(--ink))}
+h1:focus{outline:none}
+h1{font:800 clamp(1.45rem,6.4vw,1.85rem)/1.15 var(--f-display);margin:0 0 8px;letter-spacing:-.01em}
+.sub{margin:0 0 4px;color:var(--muted)}
+.sub b{display:block;color:var(--fg);font-size:1.05rem;overflow-wrap:anywhere}
+form{margin-top:20px;text-align:left}
+label{display:block;font-weight:700;margin:0 0 8px}
+.pw{position:relative}
+.pw input{display:block;width:100%;min-height:56px;padding:14px 84px 14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);
+  font:inherit;font-size:1.05rem;-webkit-appearance:none;appearance:none}
+.pw input:focus{outline:none;border-color:var(--fg)}
+.peek{position:absolute;top:6px;right:6px;bottom:6px;min-width:64px;padding:0 12px;border:0;border-radius:12px;background:var(--surface2);color:var(--fg);font:700 15px var(--f-body);cursor:pointer}
+.meter{display:flex;align-items:center;gap:10px;margin:12px 2px 0;color:var(--muted);font-size:.92rem}
+.meter .bar{flex:1;height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}
+.meter .fill{display:block;height:100%;width:100%;border-radius:3px;background:var(--muted);transform-origin:left;transform:scaleX(0)}
+.meter.ok .fill{background:var(--good)}
+.meter.ok{color:var(--good)}
+.err{min-height:1.5em;margin:10px 2px 0;color:var(--bad);font-size:.95rem}
+.err:empty{min-height:0;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;padding:14px 24px;border-radius:999px;
+  background:var(--red);color:var(--ink);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);font:800 18px/1.1 var(--f-display);text-decoration:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn.ghost{background:var(--paper);color:var(--paper-fg)}
+.btn:disabled{opacity:.7;cursor:default}
+.btn:focus-visible,.peek:focus-visible,.brand:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.press{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+@media (hover:hover){.btn:not(:disabled):hover{transform:translateY(2px);box-shadow:0 4px 0 var(--ink)}}
+.acts{display:grid;gap:4px;margin-top:6px}
+.note{margin:14px 0 0;color:var(--muted);font-size:.92rem}
+/* While the link is checked: placeholders the shape of what comes next. */
+.sk{display:block;margin:0 auto;border-radius:10px;background:var(--surface2);animation:sk 1s ease-in-out infinite alternate}
+@keyframes sk{from{opacity:.45}to{opacity:1}}
+.sk.t{width:72%;height:30px;margin-bottom:12px}.sk.s{width:56%;height:18px;margin-bottom:26px}.sk.i{width:100%;height:56px;border-radius:16px;margin-bottom:18px}.sk.b{width:100%;height:56px;border-radius:999px}
+.sk.k{width:96px;height:96px;border-radius:50%;margin:-76px auto 14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:359px){.card{padding:24px 16px 20px;border-radius:24px}.kilo{width:80px;height:80px;margin-top:-64px}.sk.k{width:80px;height:80px;margin-top:-64px}}
+@media (max-height:640px){main{justify-content:flex-start;padding-top:56px}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none;opacity:.7}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../" aria-label="Lograr home"><img src="../icons/lograr-crew-wordmark.png?v=2" alt="Lograr Crew"></a></header>
+<main>
+  <section class="card" id="card" aria-live="polite" aria-busy="true">
+    <span class="sk k"></span><span class="sk t"></span><span class="sk s"></span><span class="sk i"></span><span class="sk b"></span>
+    <span class="vh">Checking your link</span>
+  </section>
+</main>
+<script>
+/* Firebase sends every account email's link here (Authentication > Templates > Customize action URL):
+   ?mode=resetPassword|verifyEmail|recoverEmail|verifyAndChangeEmail&oobCode=…  Talks to Firebase Auth's REST API directly,
+   so the page needs no SDK. The key is the app's public web key (js/firebase-config.js in the app repo). */
+(function(){
+  var KEY="AIzaSyDJ9MdevmROICT_8mF5gvxtFiojye3S7r8",API="https://identitytoolkit.googleapis.com/v1/accounts:",MIN=12;
+  var q=new URLSearchParams(location.search),mode=q.get("mode")||"",code=q.get("oobCode")||"";
+  // The code works once; keep it out of the history and anything shared from the address bar.
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
+  var card=document.getElementById("card"),calm=matchMedia("(prefers-reduced-motion: reduce)");
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function call(path,body){
+    return fetch(API+path+"?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error("auth");e.code=(j.error&&j.error.message||"").split(" ")[0];throw e}return j})},
+        function(){var e=new Error("net");e.code="NETWORK";throw e});
+  }
+  function kilo(p){return '<img class="kilo" src="../icons/kilo/'+p+'.svg" width="96" height="96" alt="" decoding="async">'}
+  function btn(label,href,ghost){return '<a class="btn'+(ghost?' ghost':'')+'" href="'+href+'">'+esc(label)+'</a>'}
+  /* A state change: new contents, Kilo drops in on a spring (a fade with Reduce Motion). */
+  function show(html,focus){
+    card.setAttribute("aria-busy","false");card.innerHTML=html;
+    var k=card.querySelector(".kilo");
+    if(k)pop(k);
+    var f=focus&&card.querySelector(focus)||card.querySelector("h1");
+    if(f){if(f.tagName==="H1")f.tabIndex=-1;f.focus({preventScroll:true})}
+  }
+  function spring(from,to,o,step){
+    var x=from,v=0,last=performance.now();
+    (function tick(now){
+      var dt=Math.min((now-last)/1000,1/30),h=dt/4;last=now;
+      for(var i=0;i<4;i++){v+=(-o.k*(x-to)-o.c*v)/o.m*h;x+=v*h}
+      var rest=Math.abs(x-to)<0.002&&Math.abs(v)<0.05;
+      step(rest?to:x);
+      if(!rest)requestAnimationFrame(tick);
+    })(last);
+  }
+  function pop(el){
+    if(calm.matches){if(el.animate)el.animate([{opacity:0},{opacity:1}],{duration:240,easing:"ease-out"});return}
+    spring(0.4,1,{k:320,c:18,m:0.8},function(s){el.style.transform=s===1?"":"translateY("+((1-s)*-40).toFixed(1)+"px) scale("+s.toFixed(3)+")"});
+  }
+  function home(){return btn("Back to Lograr","../")}
+  function fail(e,what){
+    var c=e&&e.code||"";
+    var gone=c==="EXPIRED_OOB_CODE"||c==="INVALID_OOB_CODE"||!code;
+    show(kilo("side")+
+      '<h1>'+(c==="NETWORK"?"No connection":gone?"This link has expired":c==="USER_DISABLED"?"Account disabled":"Something went wrong")+'</h1>'+
+      '<p class="sub">'+(c==="NETWORK"?"Check your signal and try again.":gone?"Links work once and expire after an hour. Ask for a new one in the Lograr app.":c==="USER_DISABLED"?"Contact Lograr support to sort it out.":"Try "+what+" again.")+'</p>'+
+      (c==="NETWORK"?'<div class="acts"><button class="btn" type="button" id="retry">Try again</button></div>':'<div class="acts">'+home()+'</div>'));
+    var r=document.getElementById("retry");if(r)r.addEventListener("click",function(){location.reload()});
+  }
+
+  /* ---------- reset password ---------- */
+  function resetForm(email){
+    show(kilo("hi")+
+      '<h1>Choose a new password</h1>'+
+      '<p class="sub">For<b>'+esc(email)+'</b></p>'+
+      '<form id="f" novalidate>'+
+        '<input type="email" name="username" autocomplete="username" value="'+esc(email)+'" class="vh" tabindex="-1" aria-hidden="true">'+
+        '<label for="np">New password</label>'+
+        '<div class="pw"><input id="np" type="password" autocomplete="new-password" minlength="'+MIN+'" required aria-describedby="meter err" enterkeyhint="done">'+
+          '<button class="peek" type="button" id="peek" aria-controls="np" aria-pressed="false">Show</button></div>'+
+        '<div class="meter" id="meter"><span class="bar" aria-hidden="true"><span class="fill" id="fill"></span></span><span id="left">'+MIN+' characters to go</span></div>'+
+        '<p class="err" id="err" role="alert"></p>'+
+        '<button class="btn" type="submit" id="go">Save password</button>'+
+      '</form>',"#np");
+    var np=document.getElementById("np"),fill=document.getElementById("fill"),meter=document.getElementById("meter"),left=document.getElementById("left"),
+      err=document.getElementById("err"),go=document.getElementById("go"),peek=document.getElementById("peek"),at=0,anim=null;
+    function paint(){
+      var n=np.value.length,to=Math.min(n/MIN,1),ok=n>=MIN;
+      meter.classList.toggle("ok",ok);
+      left.textContent=ok?"Long enough":(MIN-n)+(MIN-n===1?" character":" characters")+" to go";
+      if(calm.matches){at=to;fill.style.transform="scaleX("+to+")";return}
+      var from=at;at=to;spring(from,to,{k:300,c:26,m:0.6},function(x){fill.style.transform="scaleX("+Math.max(0,x)+")"});
+    }
+    np.addEventListener("input",function(){err.textContent="";paint()});
+    peek.addEventListener("click",function(){
+      var s=np.type==="password";np.type=s?"text":"password";peek.textContent=s?"Hide":"Show";peek.setAttribute("aria-pressed",String(s));np.focus();
+    });
+    document.getElementById("f").addEventListener("submit",function(e){
+      e.preventDefault();
+      if(np.value.length<MIN){err.textContent="Use at least "+MIN+" characters.";np.focus();return}
+      go.disabled=true;go.textContent="Saving...";np.type="password";
+      call("resetPassword",{oobCode:code,newPassword:np.value}).then(function(){
+        show(kilo("flex")+
+          '<h1>Password updated</h1>'+
+          '<p class="sub">Sign in to Lograr with your new password.</p>'+
+          '<div class="acts">'+home()+'</div>');
+      },function(e){
+        go.disabled=false;go.textContent="Save password";
+        var c=e.code;
+        if(c==="WEAK_PASSWORD"||c==="PASSWORD_DOES_NOT_MEET_REQUIREMENTS"){err.textContent="Pick a longer or less common password.";np.focus();return}
+        if(c==="TOO_MANY_ATTEMPTS_TRY_LATER"){err.textContent="Too many tries. Wait a few minutes and try again.";return}
+        if(c==="NETWORK"){err.textContent="No connection. Try again when you have signal.";return}
+        fail(e,"resetting");
+      });
+    });
+  }
+
+  /* ---------- the email-change links ---------- */
+  function done(title,line,extra){show(kilo("flex")+'<h1>'+title+'</h1><p class="sub">'+line+'</p><div class="acts">'+(extra||"")+home()+'</div>')}
+  function recover(info){
+    var email=info.email||"";
+    call("update",{oobCode:code}).then(function(){
+      done("Email restored","Your sign-in email is back to<b>"+esc(email)+"</b>",
+        '<button class="btn ghost" type="button" id="rp">Also reset my password</button>');
+      var rp=document.getElementById("rp");
+      rp.addEventListener("click",function(){
+        rp.disabled=true;rp.textContent="Sending...";
+        call("sendOobCode",{requestType:"PASSWORD_RESET",email:email}).then(function(){
+          show(kilo("hi")+'<h1>Check your email</h1><p class="sub">Reset link sent to<b>'+esc(email)+'</b></p><div class="acts">'+home()+'</div>');
+        },function(){rp.disabled=false;rp.textContent="Also reset my password"});
+      });
+    },function(e){fail(e,"the link")});
+  }
+
+  if(!code)return fail({code:"INVALID_OOB_CODE"});
+  if(mode==="resetPassword"){
+    call("resetPassword",{oobCode:code}).then(function(r){resetForm(r.email||"")},function(e){fail(e,"the link")});
+  }else if(mode==="verifyEmail"){
+    call("update",{oobCode:code}).then(function(r){done("Email verified",esc(r.email||"Your email")+" is confirmed.")},function(e){fail(e,"the link")});
+  }else if(mode==="verifyAndChangeEmail"){
+    call("resetPassword",{oobCode:code}).then(function(info){
+      return call("update",{oobCode:code}).then(function(){done("Email changed","Sign in to Lograr with<b>"+esc(info.newEmail||info.email||"your new email")+"</b>")});
+    }).catch(function(e){fail(e,"the link")});
+  }else if(mode==="recoverEmail"){
+    call("resetPassword",{oobCode:code}).then(recover,function(e){fail(e,"the link")});
+  }else fail({code:"INVALID_OOB_CODE"});
+})();
+</script>
+</body>
+</html>
